@@ -1,0 +1,37 @@
+# Compiled binaries
+*.out
+*.exe
+
+# Object files
+*.o
+*.obj
+
+# Editor backup files
+*~
+*.swp
+*.swo
+.*.swp
+.*.swo
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Core dumps
+core
+core.*
