@@ -1,1 +1,19 @@
-game
+# Build artifacts
+build/
+bin/
+*.o
+*.obj
+*.so
+*.a
+*.exe
+*.out
+
+# Editor backups
+*~
+*.swp
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

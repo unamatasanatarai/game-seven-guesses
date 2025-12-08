@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int validate_guess(int guess, int secret, int *min, int *max) {
+static int validate_guess(int guess, int secret, int *min, int *max) {
   if (guess == secret) {
     printf("Winner!\n");
     return 1;

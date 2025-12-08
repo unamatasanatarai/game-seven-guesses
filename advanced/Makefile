@@ -1,57 +1,69 @@
-# Compiler and flags
-CC = gcc
-CFLAGS = -Wall -Wextra -O2
+# Compiler settings - Can be customized on the command line
+CC ?= gcc
+CFLAGS ?= -Wall -Wextra -O2
+CPPFLAGS ?= -Iinclude -MMD -MP
+LDFLAGS ?=
 
-# Code formatter (can be overridden, e.g., make CLANG_FORMAT=clang-format-mp-20)
-# Auto-detect MacPorts clang-format or use system default
-CLANG_FORMAT ?= $(shell command -v clang-format-mp-20 2>/dev/null || command -v /opt/local/bin/clang-format-mp-20 2>/dev/null || echo clang-format)
+# Directories
+SRC_DIR := src
+INC_DIR := include
+BUILD_DIR := build
+BIN_DIR := bin
 
-# Target executable and source files
-TARGET = game
-SRC = game.c validator.c rnd.c
+# Files
+TARGET := $(BIN_DIR)/game
+SRCS := $(wildcard $(SRC_DIR)/*.c)
+OBJS := $(SRCS:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
+DEPS := $(OBJS:.o=.d)
 
-# Default target: build the game
+# Code formatter
+CLANG_FORMAT ?= clang-format
+
+# Default target
 all: $(TARGET)
 
-# Build the game executable
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+# Link the executable
+$(TARGET): $(OBJS)
+	@mkdir -p $(BIN_DIR)
+	$(CC) $(LDFLAGS) $^ -o $@
 
-# Run the game with default parameters (1-100 range, 7 attempts)
-run: $(TARGET)
-	./$(TARGET) 1 100 7
+# Compile source files
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-# Clean up compiled files
+# Clean up
 clean:
-	rm -f $(TARGET)
+	rm -rf $(BUILD_DIR) $(BIN_DIR)
 
-# Format source code using clang-format (LLVM style)
+# Format source code
 format:
-	@command -v $(CLANG_FORMAT) >/dev/null 2>&1 || { \
-		echo "Error: $(CLANG_FORMAT) not found!"; \
-		echo "Please install clang-format or set CLANG_FORMAT variable"; \
-		echo "Example: make CLANG_FORMAT=clang-format-mp-20 format"; \
-		exit 1; \
-	}
-	$(CLANG_FORMAT) -i -style=LLVM *.c *.h
+	@command -v $(CLANG_FORMAT) >/dev/null 2>&1 || { echo >&2 "$(CLANG_FORMAT) not found. Aborting."; exit 1; }
+	$(CLANG_FORMAT) -i -style=LLVM $(SRC_DIR)/*.c $(INC_DIR)/*.h
 	@echo "Code formatted successfully!"
 
-# Check if source code needs formatting (non-zero exit if changes needed)
+# Check formatting
 check-format:
-	@command -v $(CLANG_FORMAT) >/dev/null 2>&1 || { \
-		echo "Error: $(CLANG_FORMAT) not found!"; \
-		echo "Please install clang-format"; \
-		exit 1; \
-	}
-	@for file in *.c *.h; do \
-		if [ -f "$$file" ]; then \
-			$(CLANG_FORMAT) -style=LLVM "$$file" | diff -u "$$file" - || { \
-				echo "$$file needs formatting. Run 'make format' to fix."; \
-				exit 1; \
-			}; \
-		fi; \
+	@command -v $(CLANG_FORMAT) >/dev/null 2>&1 || { echo >&2 "$(CLANG_FORMAT) not found. Aborting."; exit 1; }
+	@for file in $(SRC_DIR)/*.c $(INC_DIR)/*.h; do \
+		$(CLANG_FORMAT) -style=LLVM "$$file" | diff -u "$$file" - || { \
+			echo "$$file needs formatting. Run 'make format' to fix."; \
+			exit 1; \
+		}; \
 	done
 	@echo "Code formatting is correct!"
 
-# Declare phony targets (not actual files)
-.PHONY: all clean run format check-format
+# Run tests (placeholder)
+test: $(TARGET)
+	@echo "Running basic test..."
+	./$(TARGET) 1 10 5
+	@if ./$(TARGET) >/dev/null 2>&1; then \
+		echo "Error: game should fail without args"; exit 1; \
+	else \
+		echo "Success: game handled missing args correctly"; \
+	fi
+
+# Include dependencies
+-include $(DEPS)
+
+.PHONY: all clean format check-format test

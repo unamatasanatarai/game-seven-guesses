@@ -18,9 +18,7 @@ int validate_args(int argc, char *argv[]) {
   int max = atoi(argv[2]);
   int max_attempts = atoi(argv[3]);
 
-  if (min < 0 || min >= max || max < 1 || max_attempts < 1 || min < INT_MIN ||
-      min > INT_MAX || max < INT_MIN || max > INT_MAX ||
-      max_attempts < INT_MIN || max_attempts > INT_MAX) {
+  if (min < 0 || min >= max || max < 1 || max_attempts < 1) {
     return 0;
   }
   return 1;
