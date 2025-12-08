@@ -21,27 +21,23 @@ static int validate_guess(int guess, int secret, int *min, int *max) {
 }
 
 int main(int argc, char *argv[]) {
-  if (!validate_args(argc, argv)) {
+  int min, max, max_attempts;
+  if (!validate_args(argc, argv, &min, &max, &max_attempts)) {
     usage(argv[0]);
     return 1;
   }
-  int min = atoi(argv[1]);
-  int max = atoi(argv[2]);
-  int max_attempts = atoi(argv[3]);
-  int history[max_attempts];
 
-  seed();
+  rnd_seed();
   int secret = rnd(min, max);
 
   for (int i = 0; i < max_attempts; i++) {
     int guess = rnd(min, max);
-    history[i] = guess;
-    printf("Guess(%d/%d): %d: ", i+1, max_attempts, guess);
+    printf("Guess(%d/%d): %d: ", i + 1, max_attempts, guess);
 
     if (validate_guess(guess, secret, &min, &max)) {
       return 0;
     }
   }
-  printf("Max attemts exceeded. The answer was: %d\n", secret);
+  printf("Max attempts exceeded. The answer was: %d\n", secret);
   return 0;
 }

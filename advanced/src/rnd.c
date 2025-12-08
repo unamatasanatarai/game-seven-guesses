@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-void seed() {
+void rnd_seed() {
   struct timespec ts;
   clock_gettime(CLOCK_MONOTONIC, &ts);
 

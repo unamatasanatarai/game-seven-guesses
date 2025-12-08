@@ -1,7 +1,7 @@
 #ifndef RND_H
 #define RND_H
 
-void seed();
+void rnd_seed();
 int rnd(int min, int max);
 
 #endif
