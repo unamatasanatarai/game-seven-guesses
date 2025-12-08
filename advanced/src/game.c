@@ -36,7 +36,7 @@ int main(int argc, char *argv[]) {
   for (int i = 0; i < max_attempts; i++) {
     int guess = rnd(min, max);
     history[i] = guess;
-    printf("Guess: %d: ", guess);
+    printf("Guess(%d/%d): %d: ", i+1, max_attempts, guess);
 
     if (validate_guess(guess, secret, &min, &max)) {
       return 0;
