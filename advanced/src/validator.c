@@ -12,7 +12,8 @@ void usage(const char *progname) {
   fprintf(stderr, "  max_attempts: maximum attempts, greater than 0\n");
 }
 
-int validate_args(int argc, char *argv[], int *min, int *max, int *max_attempts) {
+int validate_args(int argc, char *argv[], int *min, int *max,
+                  int *max_attempts) {
   if (argc != 4)
     return 0;
 

@@ -17,7 +17,7 @@ OBJS := $(SRCS:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
 # Code formatter
-CLANG_FORMAT ?= clang-format
+CLANG_FORMAT ?= clang-format-mp-20
 
 # Default target
 all: $(TARGET)
